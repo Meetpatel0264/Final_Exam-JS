@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Task</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<h1 class="text-center py-3">Edit Task</h1>
+
+<div class="container">
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" id="title" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <input type="text" id="des" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" id="date" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Priority</label>
+        <select id="priority" class="form-control">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+    </div>
+
+    <button class="btn btn-success" id="updateBtn">Update</button>
+</div>
+
+<script>
+    
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let editId = localStorage.getItem("editId");
+let task = users.find(t => t.id == editId);
+
+title.value = task.title;
+des.value = task.des;
+date.value = task.date;
+priority.value = task.priority;
+
+document.getElementById("updateBtn").addEventListener("click", () => {
+    task.title = title.value;
+    task.des = des.value;
+    task.date = date.value;
+    task.priority = priority.value;
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.removeItem("editId");
+    window.location.pathname = "display.html";
+});
+
+
+</script>
+
+</body>
+</html>
